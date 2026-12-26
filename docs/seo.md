@@ -24,6 +24,9 @@ image. Author-portrait fallbacks are identified as portraits, not app screenshot
   URLs. The checked-in public copy is a reference, not the build's source of truth.
   All seven previously listed public routes remain. Writing modal duplicates use
   their established archive article canonical URLs; no work is removed/noindexed.
+- `www.samoncanvas.com` gets a forced server 301 to the same path on
+  `samoncanvas.com`. It is the first line of the generated `dist/_redirects`,
+  because Netlify reads that file before `netlify.toml`.
 - Existing `/writing`, `/writing/:storyId` and `/expertise-prototype` aliases get
   server 301s matching their existing client destinations. Archive pages remain
   available and indexable.

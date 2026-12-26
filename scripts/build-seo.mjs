@@ -15,7 +15,11 @@ for (const [route,meta] of Object.entries(routeMetadata)) {
  const html=applyMetadata(template,meta);
  await writeFile(output,route === "/expertise" ? html.replace("</body>",`${projectIndexFallback(projectMetadata)}\n</body>`) : html);
 }
-await writeFile(path.join(root,'dist/_redirects'), '# Generated static HTML metadata rewrites; aliases and SPA fallback remain in netlify.toml.\n'+rewrites.join('\n')+'\n');
+// _redirects is read before netlify.toml, so the www host redirect must come first
+// here or the static rewrites below would serve www copies with a 200.
+const siteHost=new URL(SITE_ORIGIN).host;
+const hostRedirect=`https://www.${siteHost}/* ${SITE_ORIGIN}/:splat 301!`;
+await writeFile(path.join(root,'dist/_redirects'), '# Send www to the canonical host before anything else.\n'+hostRedirect+'\n# Generated static HTML metadata rewrites; aliases and SPA fallback remain in netlify.toml.\n'+rewrites.join('\n')+'\n');
 const entries=[...Object.values(routeMetadata),...Object.values(projectMetadata)];
 for (const meta of entries) {
  const image=new URL(meta.image);
